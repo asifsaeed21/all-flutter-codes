@@ -1,0 +1,50 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+class HomeScreen extends StatefulWidget {
+   HomeScreen({super.key});
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+class _HomeScreenState extends State<HomeScreen> {
+  Completer<GoogleMapController> _controller = Completer();
+
+  static final CameraPosition  _kGooglePlex = const CameraPosition(target: LatLng(33.54281,73.10123),
+  zoom: 17.4764,);
+  List<Marker> _marker =[];
+  final List<Marker> _list = const[
+   Marker(markerId: MarkerId('1'),
+     position: LatLng(33.54281,73.10123),
+   infoWindow: InfoWindow(
+     title: 'My Current Location'
+   )
+   ),
+    Marker(markerId: MarkerId('2'),
+        position: LatLng(33.738045,73.084488),
+        infoWindow: InfoWindow(
+            title: 'e-11 sector'
+        )
+    )
+  ];
+
+  @override
+  void initState() {  // initState ko sahi likhein
+    super.initState();
+    _marker.addAll(_list);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: GoogleMap(
+      mapType: MapType.normal,
+        markers: Set<Marker>.of(_marker),
+        compassEnabled: true,
+        myLocationButtonEnabled: true,
+        initialCameraPosition: _kGooglePlex,
+
+      ),
+    );
+  }
+}
